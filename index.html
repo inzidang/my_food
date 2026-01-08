@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>광주광역시 서구 음식점 정보</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .header-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .refresh-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #f5576c;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #fcc;
+        }
+
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 30px;
+        }
+
+        .restaurant-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .restaurant-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: #f5576c;
+        }
+
+        .restaurant-name {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .restaurant-info {
+            margin-bottom: 12px;
+        }
+
+        .info-label {
+            font-size: 0.85em;
+            color: #999;
+            font-weight: 600;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 1em;
+            color: #333;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .info-value.address {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .info-value.phone {
+            color: #f5576c;
+            font-weight: 600;
+        }
+
+        .info-value.category {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            font-size: 1.1em;
+        }
+
+        .info-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .restaurant-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍽️ 광주광역시 서구 음식점 정보</h1>
+            <p>공공데이터포털에서 제공하는 음식점 상세 정보</p>
+            <div class="header-controls">
+                <button class="refresh-btn" onclick="loadRestaurantData()">🔄 새로고침</button>
+                <div class="info-badge" id="lastUpdate"></div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <div>음식점 데이터를 불러오는 중...</div>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+
+        <div id="restaurantGrid" class="restaurant-grid" style="display: none;">
+        </div>
+    </div>
+
+    <script>
+        // API 키 (두 가지 버전 준비)
+        const API_KEY_ENCODED = 'T3eYs8%2F1d15VzjK4kqIUpWixzEPaaiXRm9a9bQRrf%2FYGvRfZhzpI9reKLehq4qKnz42nBqJx0Qi1FhSJZn%2BhIQ%3D%3D';
+        const API_KEY_DECODED = 'T3eYs8/1d15VzjK4kqIUpWixzEPaaiXRm9a9bQRrf/YGvRfZhzpI9reKLehq4qKnz42nBqJx0Qi1FhSJZn+hIQ==';
+        
+        // 가장 최신 엔드포인트 사용
+        const API_URL = 'https://api.odcloud.kr/api/3083730/v1/uddi:6b8d6f79-21df-434b-aca1-d1c4477b3835';
+        const PER_PAGE = 10; // 10개만 가져오기
+
+        // API 호출 함수 (두 가지 키 시도)
+        async function fetchRestaurantData() {
+            // 먼저 Encoding 버전 시도
+            try {
+                const url = `${API_URL}?page=1&perPage=${PER_PAGE}&serviceKey=${API_KEY_ENCODED}`;
+                console.log('API 호출 URL (Encoding 키):', url);
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP 오류: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('API 응답 데이터:', data);
+                
+                // 에러 응답인지 확인
+                if (data.code && data.code !== 'INFO-000') {
+                    throw new Error(data.message || 'API 오류 발생');
+                }
+                
+                return data;
+            } catch (error) {
+                console.warn('Encoding 키로 실패, Decoding 키 시도:', error);
+                
+                // Decoding 버전 시도
+                try {
+                    const encodedKey = encodeURIComponent(API_KEY_DECODED);
+                    const url = `${API_URL}?page=1&perPage=${PER_PAGE}&serviceKey=${encodedKey}`;
+                    console.log('API 호출 URL (Decoding 키):', url);
+                    
+                    const response = await fetch(url);
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP 오류: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    console.log('API 응답 데이터:', data);
+                    
+                    // 에러 응답인지 확인
+                    if (data.code && data.code !== 'INFO-000') {
+                        throw new Error(data.message || 'API 오류 발생');
+                    }
+                    
+                    return data;
+                } catch (secondError) {
+                    console.error('Decoding 키로도 실패:', secondError);
+                    throw new Error(`API 호출 실패: ${error.message}`);
+                }
+            }
+        }
+
+        // 음식점 데이터 표시 함수
+        function displayRestaurants(data) {
+            const grid = document.getElementById('restaurantGrid');
+            grid.innerHTML = '';
+
+            // 데이터 구조 확인 및 처리
+            let restaurants = [];
+            
+            if (data.data && Array.isArray(data.data)) {
+                restaurants = data.data;
+            } else if (data.response && data.response.body && data.response.body.items) {
+                const items = data.response.body.items.item;
+                restaurants = Array.isArray(items) ? items : [items];
+            } else if (Array.isArray(data)) {
+                restaurants = data;
+            }
+
+            if (restaurants.length === 0) {
+                grid.innerHTML = '<div class="no-data">음식점 데이터가 없습니다.<br>API 응답을 확인해주세요.</div>';
+                console.log('전체 응답 데이터:', data);
+                return;
+            }
+
+            // 최대 10개만 표시
+            const displayRestaurants = restaurants.slice(0, 10);
+
+            // 첫 번째 데이터의 모든 키를 콘솔에 출력 (디버깅용)
+            if (restaurants.length > 0) {
+                console.log('=== 음식점 데이터 구조 분석 ===');
+                console.log('첫 번째 음식점 데이터의 모든 필드:', restaurants[0]);
+                console.log('사용 가능한 필드 목록:', Object.keys(restaurants[0]));
+                
+                // 주소 관련 필드 찾기
+                const addressFields = Object.keys(restaurants[0]).filter(key => 
+                    key.includes('주소') || key.includes('소재지') || key.includes('address') || key.includes('Address')
+                );
+                console.log('주소 관련 필드:', addressFields);
+                
+                // 전화번호 관련 필드 찾기
+                const phoneFields = Object.keys(restaurants[0]).filter(key => 
+                    key.includes('전화') || key.includes('연락') || key.includes('phone') || key.includes('Phone') || 
+                    key.includes('tel') || key.includes('Tel')
+                );
+                console.log('전화번호 관련 필드:', phoneFields);
+                
+                // 각 필드의 실제 값 출력
+                if (addressFields.length > 0) {
+                    console.log('주소 필드 값들:');
+                    addressFields.forEach(field => {
+                        console.log(`  ${field}:`, restaurants[0][field]);
+                    });
+                }
+                
+                if (phoneFields.length > 0) {
+                    console.log('전화번호 필드 값들:');
+                    phoneFields.forEach(field => {
+                        console.log(`  ${field}:`, restaurants[0][field]);
+                    });
+                }
+                console.log('================================');
+            }
+
+            // 동적으로 주소와 전화번호 필드 찾기 함수
+            function findFieldValue(obj, keywords) {
+                const keys = Object.keys(obj);
+                for (const keyword of keywords) {
+                    const foundKey = keys.find(key => 
+                        key.toLowerCase().includes(keyword.toLowerCase()) || 
+                        key.includes(keyword)
+                    );
+                    if (foundKey && obj[foundKey] && obj[foundKey].toString().trim() !== '') {
+                        return obj[foundKey];
+                    }
+                }
+                return null;
+            }
+
+            displayRestaurants.forEach((restaurant, index) => {
+                const card = document.createElement('div');
+                card.className = 'restaurant-card';
+
+                // 데이터 필드명 확인 (공공데이터포털 API 응답 형식에 맞춤)
+                // 모든 가능한 필드명을 시도
+                const name = restaurant.사업장명 || restaurant.업소명 || restaurant.상호명 || restaurant.업장명 || 
+                            restaurant.상호 || restaurant.업체명 || restaurant.업소상호 || restaurant.name || 
+                            `음식점 ${index + 1}`;
+                
+                // 주소 필드 - 정적 필드명 시도 후 동적 검색
+                const address = restaurant.소재지전체주소 || restaurant.소재지주소 || restaurant.도로명주소 || 
+                               restaurant.지번주소 || restaurant.소재지 || restaurant.주소 || 
+                               restaurant.소재지전체 || restaurant.도로명전체주소 || restaurant.지번전체주소 ||
+                               restaurant.소재지지번 || restaurant.소재지도로명 || restaurant.address ||
+                               findFieldValue(restaurant, ['주소', '소재지', 'address', 'Address']) ||
+                               (restaurant.소재지시도명 && restaurant.소재지시군구명 && restaurant.소재지읍면동명 ? 
+                                `${restaurant.소재지시도명} ${restaurant.소재지시군구명} ${restaurant.소재지읍면동명} ${restaurant.소재지지번 || ''}`.trim() : '') ||
+                               '주소 정보 없음';
+                
+                // 전화번호 필드 - 정적 필드명 시도 후 동적 검색
+                const phone = restaurant.소재지전화 || restaurant.전화번호 || restaurant.연락처 || restaurant.전화 || 
+                             restaurant.대표전화 || restaurant.사업장전화 || restaurant.업소전화 ||
+                             restaurant.연락처번호 || restaurant.전화번호1 || restaurant.전화번호2 ||
+                             findFieldValue(restaurant, ['전화', '연락', 'phone', 'Phone', 'tel', 'Tel']) ||
+                             restaurant.phone || restaurant.tel || restaurant.telephone ||
+                             '전화번호 없음';
+                
+                const category = restaurant.업태명 || restaurant.업종명 || restaurant.업태 || 
+                                restaurant.업종 || restaurant.업태구분명 || restaurant.업종구분명 ||
+                                restaurant.카테고리 || restaurant.category || '분류 없음';
+                const status = restaurant.영업상태명 || restaurant.영업상태 || restaurant.상태 || 
+                              restaurant.영업상태구분명 || restaurant.status || '';
+                const licenseDate = restaurant.인허가일자 || restaurant.인허가일 || restaurant.개업일 || 
+                                   restaurant.영업개시일자 || restaurant.개업일자 || '';
+                const closedDate = restaurant.폐업일자 || restaurant.폐업일 || '';
+
+                // 주소와 전화번호가 실제로 있는지 확인
+                const hasAddress = address && address !== '주소 정보 없음' && address.trim() !== '';
+                const hasPhone = phone && phone !== '전화번호 없음' && phone.trim() !== '';
+
+                let infoHTML = `
+                    <div class="restaurant-name">${name}</div>
+                `;
+
+                // 주소가 있을 때만 표시
+                if (hasAddress) {
+                    infoHTML += `
+                    <div class="restaurant-info">
+                        <div class="info-label">📍 주소</div>
+                        <div class="info-value address">${address}</div>
+                    </div>
+                    `;
+                }
+
+                // 전화번호가 있을 때만 표시
+                if (hasPhone) {
+                    infoHTML += `
+                    <div class="restaurant-info">
+                        <div class="info-label">📞 전화번호</div>
+                        <div class="info-value phone">${phone}</div>
+                    </div>
+                    `;
+                }
+
+                infoHTML += `
+                    <div class="restaurant-info">
+                        <div class="info-label">🍴 업종</div>
+                        <div class="info-value category">${category}</div>
+                    </div>
+                `;
+
+                if (status) {
+                    infoHTML += `
+                    <div class="restaurant-info">
+                        <div class="info-label">✅ 영업상태</div>
+                        <div class="info-value">${status}</div>
+                    </div>
+                    `;
+                }
+
+                if (licenseDate) {
+                    infoHTML += `
+                    <div class="restaurant-info">
+                        <div class="info-label">📅 인허가일자</div>
+                        <div class="info-value">${licenseDate}</div>
+                    </div>
+                    `;
+                }
+
+                card.innerHTML = infoHTML;
+                grid.appendChild(card);
+            });
+        }
+
+        // 메인 로드 함수
+        async function loadRestaurantData() {
+            const loadingDiv = document.getElementById('loading');
+            const errorDiv = document.getElementById('error');
+            const grid = document.getElementById('restaurantGrid');
+
+            // UI 초기화
+            loadingDiv.style.display = 'block';
+            errorDiv.style.display = 'none';
+            grid.style.display = 'none';
+
+            try {
+                // API 호출
+                const data = await fetchRestaurantData();
+
+                // 데이터 표시
+                displayRestaurants(data);
+
+                // UI 업데이트
+                loadingDiv.style.display = 'none';
+                grid.style.display = 'grid';
+
+                // 마지막 업데이트 시간 표시
+                const now = new Date();
+                document.getElementById('lastUpdate').textContent = 
+                    `마지막 업데이트: ${now.toLocaleString('ko-KR')}`;
+
+            } catch (error) {
+                console.error('오류 발생:', error);
+                loadingDiv.style.display = 'none';
+                errorDiv.style.display = 'block';
+                errorDiv.textContent = `오류가 발생했습니다: ${error.message}\n\nAPI 키나 엔드포인트를 확인해주세요.`;
+            }
+        }
+
+        // 페이지 로드 시 자동 실행
+        window.addEventListener('DOMContentLoaded', function() {
+            loadRestaurantData();
+        });
+    </script>
+</body>
+</html>
+

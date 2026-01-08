@@ -1,0 +1,401 @@
+.App {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 충주김생체 폰트 로드 */
+@font-face {
+  font-family: 'ChungjuKimSaeng';
+  src: url('https://cdn.jsdelivr.net/gh/fonts-archive/ChungjuKimSaeng/ChungjuKimSaeng.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/fonts-archive/ChungjuKimSaeng/ChungjuKimSaeng.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 헤더 스타일 */
+.main-header {
+  background-color: #82181A;
+  color: white;
+  padding: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'ChungjuKimSaeng', 'Pretendard', sans-serif;
+  font-size: 32pt;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.search-bar {
+  flex: 1;
+  max-width: 600px;
+  display: flex;
+  gap: 0;
+}
+
+.search-input {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px 0 0 4px;
+  font-size: 0.95em;
+  outline: none;
+}
+
+.search-btn {
+  padding: 10px 20px;
+  background-color: #cccccc;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  color: #333;
+  cursor: pointer;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.search-btn:hover {
+  background-color: #b3b3b3;
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  stroke: #000000;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.login-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.login-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 메인 콘텐츠 */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.ranking-header {
+  background-color: #003776;
+  color: white;
+  padding: 30px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.ranking-title-section {
+  flex: 1;
+}
+
+.ranking-title {
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.ranking-description {
+  font-size: 1em;
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+.location-buttons {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.location-btn {
+  padding: 10px 20px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  color: #333;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: background-color 0.2s;
+}
+
+.location-btn:hover {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.location-notice {
+  text-align: center;
+  color: #666;
+  font-size: 0.85em;
+  margin-bottom: 30px;
+}
+
+/* 검색 결과 섹션 */
+.search-results-container {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.search-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.search-results-title {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.clear-search-btn {
+  padding: 10px 20px;
+  background-color: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  color: #666;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.clear-search-btn:hover {
+  background-color: #e0e0e0;
+  border-color: #bdbdbd;
+  color: #333;
+}
+
+.no-search-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.no-search-results p {
+  margin: 10px 0;
+  font-size: 1em;
+}
+
+.no-search-results p:first-child {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: #666;
+}
+
+/* 카테고리 섹션 */
+.categories-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.category-section {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.category-title {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.restaurant-scroll-container {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.restaurant-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  overflow-x: auto;
+}
+
+.load-more-category-btn {
+  position: absolute;
+  right: -50px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+  display: none;
+}
+
+.restaurant-scroll-container:hover .load-more-category-btn {
+  display: block;
+}
+
+.load-more-category-btn:hover {
+  background-color: #1976d2;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.category-load-more {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.category-load-more-btn {
+  padding: 12px 30px;
+  background-color: #f5f5f5;
+  border: 2px solid #e0e0e0;
+  border-radius: 25px;
+  color: #666;
+  cursor: pointer;
+  font-size: 0.95em;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.category-load-more-btn:hover {
+  background-color: #e0e0e0;
+  border-color: #bdbdbd;
+  color: #333;
+}
+
+/* 로딩 및 에러 */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 1.2em;
+  color: #666;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #2196f3;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error {
+  background: #fee;
+  color: #c33;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border: 2px solid #fcc;
+}
+
+/* 스크롤 투 탑 버튼 */
+.scroll-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+  z-index: 1000;
+}
+
+.scroll-to-top:hover {
+  background-color: #1976d2;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1024px) {
+  .restaurant-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ranking-header {
+    flex-direction: column;
+  }
+
+  .location-buttons {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-bar {
+    max-width: 100%;
+  }
+
+
+  .ranking-title {
+    font-size: 1.5em;
+  }
+
+  .restaurant-list {
+    grid-template-columns: 1fr;
+  }
+
+  .load-more-category-btn {
+    display: none !important;
+  }
+}
